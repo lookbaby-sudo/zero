@@ -168,6 +168,50 @@ server {
 3. 点结果卡右上角「历史记录」，能看到刚才那条；
 4. 换一个浏览器（或开无痕窗口）再看，历史应该是**空的**——会话隔离生效。
 
+## 域名与 HTTPS
+
+域名 `lookbaby.cyou`，DNS 托管在阿里云（`dns3/dns4.hichina.com`）。
+
+**1. 加 A 记录**
+
+| 主机记录 | 记录类型 | 记录值 | TTL |
+| --- | --- | --- | --- |
+| `@` | A | `47.117.56.20` | 600 |
+| `www` | A | `47.117.56.20` | 600 |
+
+裸域名用 `@`，`www` 单独一条，所以是两条。保存后 `ping lookbaby.cyou` 看到的 IP 就是服务器地址（开了代理可能显示 `198.18.x.x` 之类的假 IP，那是代理在干扰，不是配错）。
+
+**2. 备案——大陆服务器绕不过**
+
+服务器在大陆，**域名必须先完成 ICP 备案**，否则解析到这台机器后 80/443 会被阻断，页面打不开。备案需要：域名已实名、ECS 是包年包月且剩余时长 ≥ 3 个月、拿到备案服务号。.cyou 后缀本身可以备案（工信部已批复），但个别省份对新顶级域名有额外限制，以阿里云备案系统实际提交结果为准。
+
+备案通过前，请继续用 `http://47.117.56.20/` 访问。
+
+**3. 切到域名访问（备案通过后）**
+
+```bash
+sudo cp /root/zero/deploy/nginx-lookbaby.conf /etc/nginx/sites-available/zero
+sudo ln -sf /etc/nginx/sites-available/zero /etc/nginx/sites-enabled/zero
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+这份配置里有三个 server：`default_server` 兜底（未认领的域名直接 `444` 断开）、域名入口、以及用 IP 的旧入口（兼容留用）。加上兜底之后，别人把自己的域名解析到这台机器上就不会被你的站应答。
+
+**4. 上 HTTPS（备案 + 解析生效后）**
+
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d lookbaby.cyou -d www.lookbaby.cyou   # 按提示选择自动跳转
+sudo certbot renew --dry-run                                  # 验证自动续期
+```
+
+Let's Encrypt 证书 90 天有效，certbot 会装好定时任务自动续，`renew --dry-run` 能提前确认续期脚本没问题。
+
+**注意**：
+
+- 域名**自动续费是关着的**（到期 2027-11-30），记得打开或设个日历提醒，过期后证书签发和站点都会一起失效；
+- 切到 HTTPS 后 `ALLOWED_ORIGINS` 不用改——前后端仍然同源，浏览器不会发跨域请求。
+
 ## 配置说明
 
 配置文件**不进 git**，照着 `.env.example` 自己建一份。
