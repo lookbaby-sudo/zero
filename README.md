@@ -170,47 +170,41 @@ server {
 
 ## 域名与 HTTPS
 
-域名 `lookbaby.cyou`，DNS 托管在阿里云（`dns3/dns4.hichina.com`）。
+**现状（2026-12-11 上线）**：`https://lookbaby.cyou` 正式对外，HTTP 自动跳 HTTPS，Let's Encrypt 证书自动续期。
 
-**1. 加 A 记录**
+| 项目 | 值 |
+| --- | --- |
+| 域名 | `lookbaby.cyou`（`@` 和 `www` 都是 A 记录 → `47.117.56.20`，TTL 10） |
+| DNS | 阿里云 `dns3/dns4.hichina.com` |
+| ICP 备案 | 个人备案，已通过 |
+| 证书 | Let's Encrypt，`/etc/letsencrypt/live/lookbaby.cyou/`，90 天自动续 |
+| nginx 配置 | [`deploy/nginx-lookbaby.conf`](deploy/nginx-lookbaby.conf) → `/etc/nginx/sites-enabled/zero` |
 
-| 主机记录 | 记录类型 | 记录值 | TTL |
-| --- | --- | --- | --- |
-| `@` | A | `47.117.56.20` | 10 |
-| `www` | A | `47.117.56.20` | 10 |
+**nginx 里现在是五个 server 块**：
 
-裸域名用 `@`，`www` 单独一条，所以是两条。**TTL 先用 10（秒）**：还在折腾解析、备案、证书的阶段，改错了几秒就能纠回来；等站点稳定一两周，再调回 600 或 3600 减少无谓查询。保存后 `ping lookbaby.cyou` 看到的 IP 就是服务器地址（开了代理可能显示 `198.18.x.x` 之类的假 IP，那是代理在干扰，不是配错）。
+| 作用 | 行为 |
+| --- | --- |
+| HTTP 兜底（`default_server`） | 未认领的域名 `return 444`，直接断开 |
+| HTTPS 兜底（`default_server`） | `ssl_reject_handshake on`，不暴露证书信息 |
+| `lookbaby.cyou` / `www` 的 HTTP | `301` 跳到 HTTPS |
+| `lookbaby.cyou` / `www` 的 HTTPS | 正式入口：静态文件 + `/api/` 反代到 8000 |
+| `47.117.56.20` 的 HTTP | 兼容留用，直接打 IP 仍可访问 |
 
-**2. 备案——大陆服务器绕不过**
+TTL 现在还是 10 秒，等稳定一两周可以调回 600 或 3600。
 
-服务器在大陆，**域名必须先完成 ICP 备案**，否则解析到这台机器后 80/443 会被阻断，页面打不开。备案需要：域名已实名、ECS 是包年包月且剩余时长 ≥ 3 个月、拿到备案服务号。.cyou 后缀本身可以备案（工信部已批复），但个别省份对新顶级域名有额外限制，以阿里云备案系统实际提交结果为准。
-
-备案通过前，请继续用 `http://47.117.56.20/` 访问。
-
-**3. 切到域名访问（备案通过后）**
-
-```bash
-sudo cp /root/zero/deploy/nginx-lookbaby.conf /etc/nginx/sites-available/zero
-sudo ln -sf /etc/nginx/sites-available/zero /etc/nginx/sites-enabled/zero
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-这份配置里有三个 server：`default_server` 兜底（未认领的域名直接 `444` 断开）、域名入口、以及用 IP 的旧入口（兼容留用）。加上兜底之后，别人把自己的域名解析到这台机器上就不会被你的站应答。
-
-**4. 上 HTTPS（备案 + 解析生效后）**
+**证书续期**：certbot 已安装并自动配置了续期任务，验证一次：
 
 ```bash
-sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d lookbaby.cyou -d www.lookbaby.cyou   # 按提示选择自动跳转
-sudo certbot renew --dry-run                                  # 验证自动续期
+sudo certbot renew --dry-run
+sudo certbot certificates          # 看当前证书和到期时间
 ```
 
-Let's Encrypt 证书 90 天有效，certbot 会装好定时任务自动续，`renew --dry-run` 能提前确认续期脚本没问题。
+**Cookie 的 Secure 标记**：线上 `backend/.env` 里 `COOKIE_SECURE=true`，`session_id` cookie 会带 `Secure`，只在 HTTPS 下发送；本地 http 开发保持 `false`，否则 cookie 存不下来。
 
-**注意**：
+**还没做、可选的两件事**：
 
-- 域名**自动续费是关着的**（到期 2027-11-30），记得打开或设个日历提醒，过期后证书签发和站点都会一起失效；
-- 切到 HTTPS 后 `ALLOWED_ORIGINS` 不用改——前后端仍然同源，浏览器不会发跨域请求。
+- **HSTS**：在 HTTPS server 块里加 `add_header Strict-Transport-Security "max-age=31536000" always;`，让浏览器以后只走 HTTPS。代价是如果你哪天要退回 http，浏览器会在一段时间内拒绝访问，所以等站点稳定了再加。
+- **域名自动续费**：目前是关着的（到期 2027-11-30），记得打开或设日历提醒。
 
 ## 配置说明
 
@@ -230,6 +224,7 @@ Let's Encrypt 证书 90 天有效，certbot 会装好定时任务自动续，`re
 | `LLM_API_KEY` | 大模型 Key（可选，不填自动回退 SnowNLP） | 可空 | 可空 |
 | `LLM_BASE_URL` | OpenAI 兼容接口地址 | 默认阿里云百炼 | 同左 |
 | `LLM_MODEL` | 模型名 | `qwen-turbo` | 同左 |
+| `COOKIE_SECURE` | `session_id` cookie 是否只在 HTTPS 下发送 | 不填（等于 `false`） | `true` |
 
 ## 日常发布
 
@@ -262,5 +257,5 @@ systemctl reload nginx            # 再让它重读
 - **数据**：`backend/history.db` 是本地数据，已在 `.gitignore` 里；换机器、重建目录前记得备份，否则历史记录会丢。
 - **会话**：每个浏览器第一次访问时，后端会发一个 `session_id` cookie（HttpOnly、30 天），之后的分析记录都挂在它名下，所以「每个人只看得到自己那份」。清 cookie 就等于换了个新访客。
 - **进程托管**：后端由 systemd 管理，开机自启、崩溃自动重启；日志用 `journalctl -u zero-backend` 看。旧的手工 `nohup` 方式已不需要。
-- **部署形态**：nginx 同源代理，所以浏览器端没有跨域问题；如果哪天前后端拆到不同域名，才需要重新配 `ALLOWED_ORIGINS` 和 `credentials`。
+- **部署形态**：`https://lookbaby.cyou`（已备案），nginx 同源代理静态文件与 `/api/`，后端由 systemd 托管在 `127.0.0.1:8000`。所以浏览器端没有跨域问题；如果哪天前后端拆到不同域名，才需要重新配 `ALLOWED_ORIGINS` 和 `credentials`。
 - **文档**：部署方式、配置项、运维命令一变，这份 README 就跟着改。过期的文档比没有文档更糟——照着旧文档做，只会掉进坑里。

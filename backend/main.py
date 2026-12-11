@@ -20,6 +20,10 @@ init_db()
 # 允许跨源访问的前端地址，从配置里来，多个用逗号分隔
 ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
 
+# 线上走 HTTPS 后把 cookie 标成 Secure：浏览器只在加密连接里带上它。
+# 本地 http 开发不能开，否则 cookie 根本存不下来，所以用配置控制。
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").strip().lower() in {"1", "true", "yes"}
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,   # ← 不再写死
@@ -56,6 +60,7 @@ def get_session_id(request: Request, response: Response) -> str:
             "session_id",
             sid,
             httponly=True,                                   # 前端 JS 读不到，少一个被偷的口子
+            secure=COOKIE_SECURE,                            # 线上 HTTPS 才加，本地 http 不加
             samesite="lax",
             max_age=60 * 60 * 24 * 30,                       # 记 30 天
         )
