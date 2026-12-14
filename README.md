@@ -259,3 +259,4 @@ systemctl reload nginx            # 再让它重读
 - **进程托管**：后端由 systemd 管理，开机自启、崩溃自动重启；日志用 `journalctl -u zero-backend` 看。旧的手工 `nohup` 方式已不需要。
 - **部署形态**：`https://lookbaby.cyou`（已备案），nginx 同源代理静态文件与 `/api/`，后端由 systemd 托管在 `127.0.0.1:8000`。所以浏览器端没有跨域问题；如果哪天前后端拆到不同域名，才需要重新配 `ALLOWED_ORIGINS` 和 `credentials`。
 - **文档**：部署方式、配置项、运维命令一变，这份 README 就跟着改。过期的文档比没有文档更糟——照着旧文档做，只会掉进坑里。
+- **备案号**：页脚展示的 ICP 备案号和公安联网备案号填在 `data/site.js` 的 `footer` 里，改完 `npm run build` 即生效；两个都为空时页脚整块不显示。
