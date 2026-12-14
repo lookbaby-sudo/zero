@@ -24,3 +24,26 @@ body {
 
 .panel-full { grid-column: span 12; }
 .panel-half { grid-column: span 6; }
+
+/* 页脚：备案号 */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 8px;
+  padding: 10px 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.site-footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}

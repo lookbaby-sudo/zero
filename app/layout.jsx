@@ -15,6 +15,8 @@ import "../css/cards.css";
 import "../css/lab.css";
 import "../css/responsive.css";
 
+import Footer from "../components/Footer.jsx";
+
 export const metadata = {
   title: "zero to tech",
   description: "个人主页 + 文字实验室",
@@ -27,6 +29,7 @@ export default function RootLayout({ children }) {
         <div className="app-shell">
           <div className="page-shell">
             <main className="page-content">{children}</main>
+            <Footer />
           </div>
         </div>
       </body>
