@@ -29,6 +29,6 @@ export const textLab = {
 // 两个号都空着时页脚整块不显示，不会在线上出现占位符。
 // 例子：icp: "渝ICP备12345678号-1"，mps: "渝公网安备50000000000000号"
 export const footer = {
-  icp: "",
+  icp: "皖ICP备2026046678号-1",
   mps: "",
 };
