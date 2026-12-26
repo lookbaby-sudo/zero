@@ -30,5 +30,5 @@ export const textLab = {
 // 例子：icp: "渝ICP备12345678号-1"，mps: "渝公网安备50000000000000号"
 export const footer = {
   icp: "皖ICP备2026046678号-1",
-  mps: "",
+  mps: "皖公网安备34152302000360号",
 };
