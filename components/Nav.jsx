@@ -14,8 +14,8 @@ export default function Nav() {
   return (
     <header className="site-header">
       <div className="brand">
-        <Link href="/" className="brand-name">陆克宝</Link>
-        <span className="brand-sub">LU KEBAO · ZERO TO FULLSTACK</span>
+        <Link href="/" className="brand-name">零到全栈</Link>
+        <span className="brand-sub">ZERO TO FULLSTACK</span>
       </div>
       <nav className="site-nav" aria-label="主导航">
         {items.map((it) => {
