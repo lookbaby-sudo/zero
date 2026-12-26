@@ -223,7 +223,7 @@ sudo certbot certificates          # 看当前证书和到期时间
 | `ALLOWED_ORIGINS` | 允许跨源访问的前端地址，多个用逗号分隔 | `http://localhost:3000` | 照填站点地址。反代同源后浏览器不再发跨域请求，但这行仍要留着——代码从这里读，缺省会回退到 `http://localhost:3000` |
 | `LLM_API_KEY` | 大模型 Key（可选，不填自动回退 SnowNLP） | 可空 | 可空 |
 | `LLM_BASE_URL` | OpenAI 兼容接口地址 | 默认阿里云百炼 | 同左 |
-| `LLM_MODEL` | 模型名 | `qwen-turbo` | 同左 |
+| `LLM_MODEL` | 模型名 | `qwen-flash` | 同左 |
 | `COOKIE_SECURE` | `session_id` cookie 是否只在 HTTPS 下发送 | 不填（等于 `false`） | `true` |
 
 ## 日常发布

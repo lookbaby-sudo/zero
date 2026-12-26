@@ -1,7 +1,7 @@
 # backend/llm_sentiment.py
 """大模型情感分析模块（平台无关，默认接阿里云百炼 Qwen-Turbo，免费额度）。
 
-- 默认模型：qwen-turbo（阿里云百炼，每月 100 万 Token 免费，注册送 7000 万）
+- 默认模型：qwen-flash（阿里云百炼；qwen-turbo 在新账号/新工作空间下已不可用）
 - 接口：OpenAI 兼容，因此也支持智谱 GLM、硅基流动、DeepSeek 等，只需改 .env
 - 鉴权：Authorization: Bearer <LLM_API_KEY>
 - Key 从环境变量 LLM_API_KEY 读取，也支持 backend/.env 文件（python-dotenv）
@@ -26,7 +26,7 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
 # 默认走阿里云百炼兼容模式；留这个变量方便切换其他 OpenAI 兼容平台
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1").rstrip("/")
-LLM_MODEL = os.getenv("LLM_MODEL", "qwen-turbo")
+LLM_MODEL = os.getenv("LLM_MODEL", "qwen-flash")
 
 ALLOWED_LABELS = {"偏积极", "中性", "偏消极"}
 
