@@ -3,3 +3,5 @@ html, body { min-height: 100%; }
 ul { list-style: none; }
 a { text-decoration: none; color: inherit; }
 button, textarea { font: inherit; }
+button { cursor: pointer; }
+::selection { background: rgba(181, 68, 42, 0.18); }

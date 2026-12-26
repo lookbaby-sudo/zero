@@ -1,17 +1,29 @@
+@font-face {
+  font-family: "PaperSerif";
+  src: url("/fonts/paper-serif.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --page-bg: #f5f5f7;
-  --surface: #ffffff;
-  --surface-soft: #fbfbfd;
-  --text-main: #1d1d1f;
-  --text-soft: rgba(29, 29, 31, 0.72);
-  --text-muted: rgba(29, 29, 31, 0.56);
-  --brand: #0071e3;
-  --border-soft: rgba(29, 29, 31, 0.08);
-  --shadow: 3px 5px 30px rgba(0, 0, 0, 0.08);
-  --grad: linear-gradient(294deg, #ff00f7 0%, #1e98fd 100%);
-  --radius-panel: 32px;
-  --radius-soft: 18px;
-  --maxw: 980px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  /* 纸上实验室：暖纸、墨字、朱砂红、松绿 */
+  --paper: #f3efe6;
+  --surface: #faf8f2;
+  --ink: #1c1b18;
+  --soft: #4a473f;
+  --muted: #7a7568;
+  --line: rgba(28, 27, 24, 0.14);
+  --line-ink: rgba(28, 27, 24, 0.78);
+  --accent: #b5442a;
+  --green: #2f5d50;
+  --danger: #b42318;
+
+  --maxw: 1280px;
+  --pad: 56px;
+  --radius: 6px;
+
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "PaperSerif", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
 }

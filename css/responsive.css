@@ -1,26 +1,63 @@
-@media (max-width: 834px) {
-  .panel-half { grid-column: span 12; }
-  .result-grid { grid-template-columns: 1fr; }
-  .identity-panel { grid-template-columns: 1fr; }
-  .lab-panel { min-height: auto; }
+@media (max-width: 900px) {
+  .lab-grid { grid-template-columns: 1fr; }
+  .work-band { grid-template-columns: 80px 1fr; }
+  .work-band .featured-link { grid-column: 2; justify-self: start; }
+  .identity-band { grid-template-columns: 1fr; gap: 28px; }
 }
 
-@media (max-width: 640px) {
-  .page-shell { width: min(var(--maxw), calc(100% - 24px)); }
-  .hero-stage { padding: 12px 0 20px; min-height: auto; }
-  .hero-topline {
-    align-items: flex-start;
+@media (max-width: 720px) {
+  :root { --pad: 22px; }
+
+  .site-header {
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 18px;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 22px 0 16px;
   }
-  .hero-display { font-size: 48px; }
-  .hero-subtitle { margin-top: 14px; font-size: 18px; }
-  .brand-eyebrow { font-size: 18px; }
-  .panel { padding: 20px; border-radius: 24px; }
-  .panel-heading h3,
-  .featured-title,
-  .identity-value,
-  .result-badge strong { font-size: 24px; }
-  .identity-quote { font-size: 20px; }
+
+  .brand { flex-wrap: wrap; gap: 8px 14px; }
+
+  .site-nav { gap: 24px; }
+
+  .hero { padding: 46px 0 40px; gap: 0; }
+
+  .hero-aside,
+  .hero-aside-mono { display: none; }
+
+  .lab-grid { padding: 24px 0 30px; }
+
+  .lab-card { min-width: 0; }
+
+  .lab-grid > * { min-width: 0; }
+
+  .hero-display { font-size: 64px; }
+
+  .lab-hero .hero-display { font-size: 46px; }
+
+  .hero-subtitle { font-size: 17px; }
+
+  .stamp { width: 38px; height: 38px; margin-left: 14px; font-size: 10px; }
+
+  .work-band {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0;
+  }
+
+  .work-index { padding-top: 0; }
+
+  .work-band .featured-link { grid-column: auto; }
+
+  .identity-band { padding: 26px 0 22px; }
+
+  .lab-card { padding: 24px 22px 26px; }
+
+  .score-row { grid-template-columns: 1fr; gap: 16px; }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px 0 22px;
+  }
 }

@@ -1,99 +1,90 @@
-.panel {
-  padding: 24px 28px;
-  background: var(--surface);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow);
-}
-
-/* 卡片的初始状态：藏起来 + 微微下沉，等动画把它们抬起来。
-   cards.js 在浏览器加载完后用 anime.js 给它们做 stagger 入场。 */
+/* 卡片的初始状态：藏起来 + 微微下沉，等动画把它们抬起来。 */
 .card {
   opacity: 0;
   transform: translateY(24px);
 }
 
-.section-kicker {
-  margin-bottom: 12px;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.33;
-  letter-spacing: -0.12px;
-}
-
-/* === 作品 panel === */
-.featured-work-panel {
+/* 作品：一条编号式条目 */
+.work-band {
+  border-top: 1px solid var(--line-ink);
+  border-bottom: 1px solid var(--line);
   display: grid;
-  gap: 8px;
-  padding-top: 28px;
-  padding-bottom: 28px;
-  min-height: 220px;
-  align-content: center;
+  grid-template-columns: 110px 1fr 300px;
+  gap: 28px;
+  align-items: center;
+  padding: 30px 0 32px;
 }
 
-.featured-title {
-  max-width: 720px;
-  font-size: clamp(34px, 4.2vw, 52px);
-  line-height: 1.04;
-  letter-spacing: -0.05em;
-  font-weight: 600;
+.work-index {
+  align-self: start;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
-.featured-copy {
-  max-width: 520px;
-  color: var(--text-soft);
-  font-size: clamp(17px, 2vw, 21px);
-  line-height: 1.28;
-  letter-spacing: -0.02em;
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.work-title {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 3.6vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.work-copy {
+  font-size: 17px;
+  color: var(--soft);
+  margin-top: 10px;
 }
 
 .featured-link {
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  width: fit-content;
-  margin-top: 6px;
+  color: var(--accent);
+  font-size: 16px;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 4px;
+  white-space: nowrap;
   transition: opacity 0.2s;
 }
 
-.featured-link:hover { opacity: 0.86; }
+.featured-link:hover { opacity: 0.75; }
 
-.featured-link-label {
-  color: var(--brand);
-  font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.37px;
-}
+.featured-link .arrow { font-size: 1em; line-height: 1; }
 
-.arrow {
-  color: var(--brand);
-  font-size: 28px;
-  line-height: 1;
-}
-
-/* === 身份 panel === */
-.identity-panel {
+/* 身份：座右铭 / 正在学习 */
+.identity-band {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  padding: 36px 0 30px;
 }
 
-.identity-item { padding-top: 4px; }
+.identity-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
 
+.identity-quote,
 .identity-value {
-  font-size: clamp(24px, 3vw, 32px);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 600;
-}
-
-.identity-quote {
-  max-width: 520px;
-  font-size: clamp(20px, 2.2vw, 28px);
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
 }

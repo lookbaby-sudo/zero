@@ -35,7 +35,7 @@ export default function HistoryModal({ open, items, onClose }) {
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
         <div className="modal-heading">
           <div>
-            <p className="section-kicker">历史记录</p>
+            <p className="section-kicker">历史记录 / HISTORY</p>
             <h3>最近的分析</h3>
           </div>
           <button type="button" className="modal-close" onClick={onClose}>

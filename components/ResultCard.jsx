@@ -1,7 +1,7 @@
 "use client";
 
-// 结果区卡片。这一节只加了一样东西：右上角的"历史记录"按钮。
-// 点它会让父组件把历史弹窗打开——这张卡自己不管历史长什么样。
+// 结果区卡片：右上角「历史记录」按钮让父组件打开弹窗；
+// 这张卡自己只负责把 result 画出来。
 import { useEffect, useRef } from "react";
 import { animate, scrambleText } from "animejs";
 
@@ -15,16 +15,15 @@ export default function ResultCard({ result, onOpenHistory }) {
   const pinyin = result ? result.pinyin : "jīn tiān de fēng hěn qīng …";
   const score = result ? result.score : 0.86;
   const label = result ? result.label : "偏积极";
+  const pct = Math.round(Math.max(0, Math.min(1, Number(score) || 0)) * 100);
 
   useEffect(() => {
-    // 卡片自己淡入：.card 默认 opacity:0，这张卡负责把自己显出来
     animate(cardRef.current, {
       opacity: [0, 1],
       translateY: [24, 0],
       duration: 700,
       ease: "outBack",
     });
-    // 情感分数滚动归位
     animate(scoreRef.current, {
       innerHTML: scrambleText({ chars: "0-9" }),
       duration: 1500,
@@ -32,34 +31,39 @@ export default function ResultCard({ result, onOpenHistory }) {
   }, []);
 
   return (
-    <article ref={cardRef} className="panel panel-half lab-panel result-panel card">
-      <div className="panel-heading panel-heading-row">
+    <article ref={cardRef} className="lab-card card">
+      <div className="panel-heading">
         <div>
-          <p className="section-kicker">结果区</p>
+          <p className="section-kicker">结果区 / RESULT</p>
           <h3>分析结果</h3>
         </div>
-        {/* 这一节新增：打开历史弹窗 */}
         <button type="button" className="ghost-button" onClick={onOpenHistory}>
           历史记录
         </button>
       </div>
+
       <div className="result-stack">
-        <div className="result-item">
-          <span>原文</span>
-          <p>{original}</p>
+        <div className="result-field">
+          <p className="result-field-label">原文 / ORIGINAL</p>
+          <p className="result-text">{original}</p>
         </div>
-        <div className="result-item">
-          <span>拼音</span>
-          <p>{pinyin}</p>
+        <div className="result-field">
+          <p className="result-field-label">拼音 / PINYIN</p>
+          <p className="result-pinyin">{pinyin}</p>
         </div>
-        <div className="result-grid">
-          <div className="result-badge">
-            <span>情感分数</span>
-            <strong data-score ref={scoreRef}>{score}</strong>
+        <div className="score-row">
+          <div className="score-block">
+            <small>情感分数 / SCORE</small>
+            <span data-score ref={scoreRef}>{score}</span>
           </div>
-          <div className="result-badge">
-            <span>情感判断</span>
-            <strong>{label}</strong>
+          <div>
+            <div className="score-label">{label}</div>
+            <div className="score-bar"><i style={{ width: `${pct}%` }} /></div>
+            <div className="score-scale">
+              <span>消极 0</span>
+              <span>中性 0.5</span>
+              <span>积极 1</span>
+            </div>
           </div>
         </div>
       </div>
